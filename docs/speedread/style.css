@@ -1,0 +1,106 @@
+@font-face { font-family: Tinos; src: url(fonts/tinos-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; font-display: swap; }
+@font-face { font-family: Tinos; src: url(fonts/tinos-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; font-display: swap; }
+@font-face { font-family: Jost; font-style: italic; src: url(fonts/jost-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+2116; font-display: swap; }
+@font-face { font-family: Jost; font-style: italic; src: url(fonts/jost-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2191, U+2193, U+2212; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --bg: #f3f0e5; --frame: #f7f4ea; --rule: #aaa592; --ink: #14120f; --soft: #4a463b; --dim: #6f6a5a; --red: #b02a38; --mark: #e6d9b4; --edge: #d8d3c1;
+  --serif: Tinos, 'Times New Roman', Times, serif;
+}
+[data-theme=night] {
+  color-scheme: dark;
+  --bg: #15130f; --frame: #1a1814; --rule: #575141; --ink: #d9d1c0; --soft: #b5ad9b; --dim: #928a77; --red: #ec6a63; --mark: #4a3d1f; --edge: #35312a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 16px/1.4 system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+button, select { font: inherit; color: inherit; background: none; border: 1px solid var(--edge); border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+select { background: var(--frame); padding: 8px; }
+button:focus-visible, select:focus-visible, input:focus-visible, li a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+button.main { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.ic { border: 0; padding: 10px; width: 44px; height: 44px; flex: none; display: inline-grid; place-items: center; }
+.ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+input[type=range] { accent-color: var(--red); width: 100%; margin: 0; height: 28px; }
+input[type=checkbox] { accent-color: var(--red); width: 22px; height: 22px; flex: none; }
+
+.bar { display: flex; align-items: center; gap: 2px; padding: 4px 6px; padding-top: calc(4px + env(safe-area-inset-top)); }
+
+/* Список книг */
+#library { min-height: 100%; padding: 0 env(safe-area-inset-right) calc(24px + env(safe-area-inset-bottom)) env(safe-area-inset-left); }
+#library .bar, .shelf { width: min(720px, 100%); margin: auto; }
+#library h1 { flex: 1; font: 400 30px var(--serif); margin: 6px 10px; }
+.shelf { padding: 8px 16px; }
+#empty { color: var(--dim); }
+#books { list-style: none; margin: 16px 0; padding: 0; }
+#books li { display: flex; align-items: center; border-top: 1px solid var(--edge); }
+#books li:last-child { border-bottom: 1px solid var(--edge); }
+#books a { flex: 1; min-width: 0; display: flex; gap: 14px; padding: 12px 0; color: inherit; text-decoration: none; }
+.cover { width: 52px; height: 76px; flex: none; object-fit: cover; background: var(--frame); border: 1px solid var(--edge); display: grid; place-items: center; font: 30px var(--serif); color: var(--red); }
+.meta { min-width: 0; flex: 1; }
+.meta b { display: block; font: 400 20px/1.2 var(--serif); overflow-wrap: anywhere; }
+.meta span { display: block; color: var(--dim); font-size: 14px; }
+.meta progress { appearance: none; width: 100%; height: 3px; border: 0; background: var(--edge); display: block; margin-top: 8px; }
+.meta progress::-webkit-progress-bar { background: var(--edge); }
+.meta progress::-webkit-progress-value { background: var(--red); }
+.meta progress::-moz-progress-bar { background: var(--red); }
+.quiet { border: 0; padding-left: 0; color: var(--dim); text-decoration: underline; text-underline-offset: 3px; }
+body.drop { outline: 4px solid var(--red); outline-offset: -4px; }
+
+/* Чтение */
+#reader { position: fixed; inset: 0; display: flex; flex-direction: column; overflow: hidden; user-select: none; -webkit-user-select: none;
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.name { flex: 1; min-width: 0; text-align: center; line-height: 1.25; }
+.name b, .name span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.name b { font: 400 18px/1.25 var(--serif); }
+.name span { color: var(--dim); font-size: 13px; }
+#stage { flex: none; height: 38%; min-height: 128px; display: flex; flex-direction: column; justify-content: center; cursor: pointer; touch-action: manipulation; }
+#frame { position: relative; flex: 0 1 230px; min-height: 90px; margin-top: 8px; background: var(--frame); border: solid var(--rule); border-width: 4px 0; overflow: hidden; }
+#frame::before, #frame::after { content: ''; position: absolute; left: 40%; width: 4px; margin-left: -2px; height: 17%; background: var(--rule); }
+#frame::before { top: 0; } #frame::after { bottom: 0; }
+#word { position: absolute; left: 40%; top: 50%; white-space: pre; font-family: var(--serif); line-height: 1; transform-origin: 0 50%; will-change: transform; }
+#word .a { color: var(--red); }
+#speed { flex: none; text-align: center; font: italic 22px/1.2 Jost, Futura, 'Century Gothic', sans-serif; padding: 10px; color: var(--soft); font-variant-numeric: tabular-nums; }
+#where { flex: none; width: min(760px, 100%); margin: 0 auto; padding: 0 16px; }
+#where div { display: flex; gap: 16px; justify-content: space-between; color: var(--dim); font-size: 14px; font-variant-numeric: tabular-nums; }
+#chapter { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#left { flex: none; }
+#text { position: relative; flex: 1; min-height: 0; overflow-y: auto; width: min(760px, 100%); margin: 10px auto 0; padding: 0 16px; font-family: var(--serif); line-height: 1.45; color: var(--soft); overscroll-behavior: contain; }
+#text p { margin: 0 0 .5em; } #text p.h { font-weight: bold; text-align: center; } #text p.v { padding-left: 2em; margin: 0; }
+#text span.cur { background: var(--mark); color: var(--ink); border-radius: 3px; box-shadow: 0 0 0 2px var(--mark); }
+#reader:not(.playing) #text span { cursor: pointer; }
+.playing #text { flex: none; height: 1.45em; margin-bottom: auto; overflow: hidden; }
+.playing.noline #text { visibility: hidden; }
+.playing .bar .ic, .playing footer button:not(.main) { opacity: .45; }
+footer { flex: none; display: flex; justify-content: center; align-items: center; gap: clamp(2px, 1.5vw, 12px); padding: 8px; }
+footer button { min-width: 44px; height: 44px; padding: 0 8px; border: 0; font-size: 20px; }
+footer .main { width: 64px; height: 64px; border-radius: 50%; }
+
+/* Ландшафт на телефоне: мало высоты */
+@media (max-height: 520px) {
+  .bar { padding-top: env(safe-area-inset-top); padding-bottom: 0; }
+  #reader .bar .ic { height: 36px; padding: 6px; }
+  .name { display: flex; justify-content: center; gap: 10px; align-items: baseline; }
+  #stage { height: 42%; }
+  #frame { margin-top: 2px; flex: 1; }
+  #speed { font-size: 17px; padding: 3px; }
+  #where { width: 100%; display: flex; gap: 16px; align-items: center; }
+  #where input { flex: 1; } #where div { flex: 1; min-width: 0; }
+  #text { margin-top: 4px; width: 100%; }
+  footer { padding: 0 8px 4px; } footer .main { width: 72px; height: 40px; border-radius: 20px; } footer button { height: 40px; }
+}
+
+dialog { width: min(480px, 100%); max-height: min(92%, 760px); margin: auto; padding: 0 18px 18px; border: 1px solid var(--edge); border-radius: 12px; background: var(--bg); color: var(--ink); overscroll-behavior: contain; }
+dialog::backdrop { background: rgb(0 0 0 / .45); }
+dialog header { position: sticky; top: 0; z-index: 1; background: var(--bg); display: flex; align-items: center; justify-content: space-between; padding: 8px 0; margin-right: -8px; }
+dialog h2 { margin: 0; font: 400 24px var(--serif); }
+dialog h3 { margin: 20px 0 6px; font-size: 15px; color: var(--dim); }
+label { display: block; padding: 6px 0; } label output { float: right; color: var(--soft); font-variant-numeric: tabular-nums; }
+label.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; }
+.about { color: var(--dim); font-size: 14px; margin: 18px 0 0; }
+#toc ol { list-style: none; margin: 0; padding: 0; }
+#toc button { width: 100%; text-align: left; border: 0; border-top: 1px solid var(--edge); border-radius: 0; font-family: var(--serif); font-size: 18px; }
+#toc button.cur { color: var(--red); }
+#toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: 90%; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 8px; z-index: 5; }
+label.row select { min-width: 0; max-width: 62%; text-overflow: ellipsis; }
+.shelf > button { margin: 0 6px 10px 0; }

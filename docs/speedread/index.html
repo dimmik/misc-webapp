@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Скорочтение</title>
+  <meta name="description" content="Чтение книг FB2 по одному слову на одном месте, с постепенным разгоном.">
+  <meta name="theme-color" content="#f3f0e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="preload" href="fonts/tinos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="library">
+    <header class="bar">
+      <h1>Скорочтение</h1>
+      <button class="ic" data-act="theme" aria-label="Дневная или ночная тема" title="Тема"></button>
+      <button class="ic" data-act="settings" aria-label="Настройки" title="Настройки"></button>
+    </header>
+    <div class="shelf">
+      <button id="add" class="main">Добавить книгу</button>
+      <button id="install" hidden>Установить приложение</button>
+      <input id="file" type="file" multiple hidden>
+      <p id="empty" hidden>Подойдут файлы .fb2 и .fb2.zip. Книга сохранится на этом устройстве и никуда не отправляется.</p>
+      <ul id="books"></ul>
+      <button id="demo" class="quiet">Попробовать на коротком примере</button>
+    </div>
+  </section>
+
+  <section id="reader" hidden>
+    <header class="bar">
+      <button class="ic" data-act="back" aria-label="К списку книг" title="К списку книг"></button>
+      <div class="name"><b id="title"></b><span id="author"></span></div>
+      <button class="ic" data-act="toc" aria-label="Оглавление" title="Оглавление"></button>
+      <button class="ic" data-act="theme" aria-label="Дневная или ночная тема" title="Тема"></button>
+      <button class="ic" data-act="full" aria-label="Во весь экран" title="Во весь экран (F)"></button>
+      <button class="ic" data-act="settings" aria-label="Настройки" title="Настройки"></button>
+    </header>
+    <div id="stage">
+      <div id="frame"><div id="word"><span></span><span class="a"></span><span></span></div></div>
+      <div id="speed"></div>
+    </div>
+    <div id="where">
+      <input id="seek" type="range" min="0" step="1" aria-label="Место в книге">
+      <div><span id="chapter"></span><span id="left"></span></div>
+    </div>
+    <div id="text"></div>
+    <footer>
+      <button data-act="smaller" aria-label="Мельче" title="Слово мельче">А−</button>
+      <button data-act="bigger" aria-label="Крупнее" title="Слово крупнее">А+</button>
+      <button class="ic" data-act="prev" aria-label="Предложение назад" title="Предложение назад (←)"></button>
+      <button class="ic main" id="play" data-act="play" aria-label="Читать"></button>
+      <button class="ic" data-act="next" aria-label="Предложение вперёд" title="Предложение вперёд (→)"></button>
+      <button data-act="slower" aria-label="Медленнее" title="Медленнее (↓)">−</button>
+      <button data-act="faster" aria-label="Быстрее" title="Быстрее (↑)">+</button>
+    </footer>
+  </section>
+
+  <dialog id="settings">
+    <form method="dialog">
+      <header><h2>Настройки</h2><button class="ic" data-act="close" aria-label="Закрыть"></button></header>
+      <h3>Скорость</h3>
+      <label>Начальная <output></output><input type="range" name="start" min="60" max="600" step="10"></label>
+      <label>Максимальная <output></output><input type="range" name="max" min="100" max="1200" step="25"></label>
+      <label>Разгон <output></output><input type="range" name="ramp" min="0" max="300" step="5"></label>
+      <h3>Вид</h3>
+      <label class="row">Тема <select name="theme"><option value="auto">Как в системе</option><option value="day">Дневная</option><option value="night">Ночная</option></select></label>
+      <label>Размер слова <output></output><input type="range" name="size" min="50" max="220" step="10"></label>
+      <label>Размер текста внизу <output></output><input type="range" name="textSize" min="70" max="200" step="10"></label>
+      <label class="row">Строка текста во время чтения <input type="checkbox" name="line"></label>
+      <label class="row">Ориентация <select name="orient"><option value="auto">Свободная</option><option value="portrait">Портретная</option><option value="landscape">Ландшафтная</option></select></label>
+      <h3>Встряхивание</h3>
+      <label class="row">Пауза, если встряхнуть телефон <input type="checkbox" name="shake"></label>
+      <label>Чувствительность <output></output><input type="range" name="shakeLevel" min="1" max="3" step="1"></label>
+      <label class="row">Встряхнуть ещё раз — читать дальше <input type="checkbox" name="shakeResume"></label>
+      <p class="about">Клавиши: пробел — читать и пауза, ← → — предложение, ↑ ↓ — скорость, F — весь экран, Esc — к списку.<br>Версия <span id="version"></span></p>
+    </form>
+  </dialog>
+  <dialog id="toc"><header><h2>Оглавление</h2><button class="ic" data-act="close" aria-label="Закрыть"></button></header><ol></ol></dialog>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

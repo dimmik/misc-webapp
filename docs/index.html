@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Приложения</title>
+  <meta name="description" content="Небольшие веб-приложения. Каждое можно поставить отдельно.">
+  <meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15191e" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <style>
+    :root { color-scheme: light dark; --bg: #eef1f4; --card: #fff; --line: #d3dae1; --ink: #1c242c; --dim: #5b6874; --acc: #2b6a8f; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #15191e; --card: #1e242b; --line: #333c46; --ink: #e4e9ee; --dim: #98a4b0; --acc: #7fbbdc; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, sans-serif; padding: 6vh 16px 40px; }
+    main { width: min(880px, 100%); margin: auto; }
+    h1 { font-size: 32px; margin: 0 0 4px; }
+    .sub { color: var(--dim); margin: 0 0 28px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+    .card { display: flex; gap: 14px; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .card:hover, .card:focus-visible { border-color: var(--acc); outline: none; }
+    .card img { width: 72px; height: 72px; border-radius: 14px; flex: none; }
+    .card h2 { margin: 0 0 4px; font-size: 19px; }
+    .card p { margin: 0 0 6px; color: var(--dim); font-size: 15px; }
+    .tags { font-size: 13px; color: var(--acc); }
+    button { margin-top: 24px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Приложения</h1>
+    <p class="sub">Каждое можно установить отдельно: откройте его и выберите «Установить».</p>
+    <div class="grid" id="grid"></div>
+    <button id="install" hidden>Установить этот список</button>
+  </main>
+  <script type="module">
+    import { APPS } from './apps.js';
+    document.getElementById('grid').innerHTML = APPS.map((a) => `
+      <a class="card" href="${a.id}/">
+        <img src="${a.id}/icons/icon-192.png" alt="">
+        <div><h2>${a.name}</h2><p>${a.about}</p><div class="tags">${a.tags.join(' · ')}</div></div>
+      </a>`).join('');
+    let deferred = null;
+    const inst = document.getElementById('install');
+    addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; inst.hidden = false; });
+    inst.onclick = () => { deferred?.prompt(); deferred = null; inst.hidden = true; };
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  </script>
+</body>
+</html>
