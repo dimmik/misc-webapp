@@ -1,0 +1,10 @@
+{
+  "name": "dimmik-misc-webapp",
+  "private": true,
+  "type": "module",
+  "description": "Веб-приложения: каждое ставится отдельно, корень — список",
+  "scripts": {
+    "test": "node tests/pwa.test.js && node --test tests/speedread.test.js",
+    "start": "python3 -m http.server 8000 --directory docs"
+  }
+}
